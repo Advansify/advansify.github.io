@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julbus med Nisse Bus och Lina Hyss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --natt: #0b1d33;
+    --natt-ljus: #173a5e;
+    --rod: #c0262d;
+    --rod-mork: #8e1a20;
+    --gron: #1f6b45;
+    --guld: #f2c84b;
+    --sno: #fdfaf3;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Mountains of Christmas", "Snell Roundhand", "Segoe Script", cursive;
+    color: var(--sno);
+    background:
+      radial-gradient(ellipse at 50% 0%, var(--natt-ljus) 0%, transparent 65%),
+      var(--natt);
+    overflow-x: hidden;
+  }
+
+  /* Snö */
+  .sno {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .flinga {
+    position: absolute;
+    top: -5vh;
+    color: #fff;
+    opacity: .8;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translate(var(--drift), 110vh) rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flinga { animation: none; top: var(--vila); }
+  }
+
+  header, main, footer { position: relative; z-index: 1; }
+
+  header {
+    text-align: center;
+    padding: clamp(1.5rem, 5vw, 3.5rem) 1rem clamp(1rem, 3vw, 2rem);
+  }
+  .pynt {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    letter-spacing: .4em;
+    margin-right: -.4em;
+  }
+  h1 {
+    margin: .2em 0 0;
+    font-size: clamp(3.5rem, 14vw, 7.5rem);
+    line-height: 1;
+    color: var(--guld);
+    text-shadow: 0 4px 0 var(--rod-mork), 0 0 30px rgba(242, 200, 75, .45);
+  }
+  .undertitel {
+    margin: .4em 0 0;
+    font-size: clamp(1.4rem, 5vw, 2.6rem);
+    text-wrap: balance;
+  }
+  .undertitel b { color: #ff8f8f; }
+
+  .kalender {
+    list-style: none;
+    margin: 0 auto;
+    padding: 1rem clamp(1rem, 4vw, 2rem) 3rem;
+    max-width: 62rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 28vw), 1fr));
+    gap: clamp(.6rem, 2vw, 1.2rem);
+  }
+
+  .lucka {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 14px;
+    font-size: clamp(2.4rem, 9vw, 4rem);
+    line-height: 1;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  /* Stängd, utgråad lucka */
+  .lucka.stangd {
+    color: #8794a3;
+    background: #2a3646;
+    border: 3px dashed #56637380;
+    filter: grayscale(1);
+    opacity: .6;
+    cursor: not-allowed;
+  }
+
+  /* Öppen lucka – inslagen som en julklapp */
+  a.lucka {
+    color: var(--sno);
+    background:
+      linear-gradient(90deg, transparent 42%, var(--guld) 42% 58%, transparent 58%),
+      linear-gradient(0deg, transparent 42%, var(--guld) 42% 58%, transparent 58%),
+      repeating-linear-gradient(45deg, var(--rod) 0 14px, var(--rod-mork) 14px 28px);
+    border: 3px solid var(--guld);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .45), 0 0 26px rgba(242, 200, 75, .35);
+    transition: transform .2s ease, box-shadow .2s ease;
+    animation: gunga 3s ease-in-out infinite;
+  }
+  a.lucka span {
+    display: grid;
+    place-items: center;
+    width: 58%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--gron);
+    border: 3px solid var(--guld);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .4);
+  }
+  a.lucka::after {
+    content: "▶";
+    position: absolute;
+    right: 8%;
+    bottom: 6%;
+    font-size: .32em;
+    font-family: system-ui, sans-serif;
+    color: var(--sno);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
+  }
+  a.lucka:hover,
+  a.lucka:focus-visible {
+    transform: scale(1.08) rotate(-2deg);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .5), 0 0 40px rgba(242, 200, 75, .7);
+    animation-play-state: paused;
+    outline: none;
+  }
+  @keyframes gunga {
+    0%, 100% { rotate: -1.5deg; }
+    50% { rotate: 1.5deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a.lucka { animation: none; }
+  }
+
+  /* Filmvisning */
+  dialog.bio {
+    width: min(56rem, 94vw);
+    max-height: 94vh;
+    padding: clamp(.6rem, 2vw, 1rem);
+    border: 3px solid var(--guld);
+    border-radius: 18px;
+    background: var(--natt);
+    color: var(--sno);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .7), 0 0 40px rgba(242, 200, 75, .35);
+  }
+  dialog.bio::backdrop { background: rgba(4, 10, 20, .8); }
+  dialog.bio video {
+    display: block;
+    width: 100%;
+    max-height: 68vh;
+    border-radius: 10px;
+    background: #000;
+  }
+  .knappar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    justify-content: center;
+    margin-top: .8rem;
+  }
+  .knapp {
+    font: inherit;
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    line-height: 1.1;
+    min-height: 44px;
+    padding: .35em 1em;
+    border-radius: 999px;
+    border: 3px solid var(--guld);
+    color: var(--sno);
+    background: var(--gron);
+    cursor: pointer;
+  }
+  .knapp.stang { background: var(--rod); }
+  .knapp:disabled { opacity: .6; cursor: progress; }
+  .knapp:focus-visible { outline: 3px solid var(--sno); outline-offset: 2px; }
+  .besked {
+    min-height: 1.3em;
+    margin: .5rem 0 0;
+    text-align: center;
+    font-size: 1.2rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 0 1rem 2.5rem;
+    font-size: 1.4rem;
+    opacity: .8;
+  }
+</style>
+</head>
+<body>
+
+<div class="sno" aria-hidden="true"></div>
+
+<header>
+  <div class="pynt" aria-hidden="true">🎄⭐🎄</div>
+  <h1>Julbus</h1>
+  <p class="undertitel">med <b>Nisse Bus</b> och <b>Lina Hyss</b></p>
+</header>
+
+<main>
+  <ol class="kalender" id="kalender"></ol>
+</main>
+
+<footer>God Jul! 🎅</footer>
+
+<dialog class="bio" id="bio" aria-label="Film">
+  <video id="film" controls playsinline></video>
+  <div class="knappar">
+    <button class="knapp" id="spara" type="button">Spara filmen</button>
+    <button class="knapp stang" id="stang" type="button">Stäng</button>
+  </div>
+  <p class="besked" id="besked" role="status"></p>
+</dialog>
+
+<script>
+  // Lägg till en rad här för varje ny lucka som ska öppnas, t.ex.  2: "2.mp4",
+  const filmer = {
+    1: "1.mp4",
+  };
+
+  // Filmvisning med knapp för att spara filmen (på iPhone: delningsmenyn → "Spara video")
+  const bio = document.getElementById("bio");
+  const filmEl = document.getElementById("film");
+  const spara = document.getElementById("spara");
+  const besked = document.getElementById("besked");
+  let aktuell = null; // { namn, url, fil }
+
+  function visa(dag, url) {
+    const denna = (aktuell = { namn: "julbus-" + dag + ".mp4", url, fil: null });
+    filmEl.src = url;
+    besked.textContent = "";
+    spara.disabled = true;
+    spara.textContent = "Hämtar filmen…";
+    bio.showModal();
+    filmEl.play().catch(() => {});
+    // Filen hämtas i förväg: iPhone tillåter bara delning direkt efter ett tryck
+    fetch(url)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(new Error(r.status))))
+      .then((blob) => {
+        denna.fil = new File([blob], denna.namn, { type: "video/mp4" });
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (aktuell !== denna) return;
+        spara.disabled = false;
+        spara.textContent = "Spara filmen";
+      });
+  }
+
+  function laddaNer(a) {
+    const lank = document.createElement("a");
+    lank.href = a.url;
+    lank.download = a.namn;
+    document.body.append(lank);
+    lank.click();
+    lank.remove();
+  }
+
+  spara.addEventListener("click", async () => {
+    const a = aktuell;
+    if (!a) return;
+    if (a.fil && navigator.canShare && navigator.canShare({ files: [a.fil] })) {
+      try {
+        await navigator.share({ files: [a.fil] });
+      } catch (fel) {
+        if (fel.name !== "AbortError") besked.textContent = "Det gick inte att spara. Försök igen.";
+      }
+    } else {
+      laddaNer(a);
+    }
+  });
+
+  document.getElementById("stang").addEventListener("click", () => bio.close());
+  bio.addEventListener("click", (e) => { if (e.target === bio) bio.close(); });
+  bio.addEventListener("close", () => {
+    filmEl.pause();
+    filmEl.removeAttribute("src");
+    filmEl.load();
+    aktuell = null;
+  });
+
+  const kalender = document.getElementById("kalender");
+  for (let dag = 1; dag <= 24; dag++) {
+    const li = document.createElement("li");
+    const film = filmer[dag];
+    const lucka = document.createElement(film ? "a" : "div");
+    lucka.className = "lucka" + (film ? "" : " stangd");
+    if (film) {
+      lucka.href = film;
+      lucka.addEventListener("click", (e) => {
+        if (!bio.showModal) return; // gammal webbläsare: länken öppnar filmen som förut
+        e.preventDefault();
+        visa(dag, film);
+      });
+      lucka.setAttribute("aria-label", "Lucka " + dag + " – titta på filmen");
+      const nummer = document.createElement("span");
+      nummer.textContent = dag;
+      lucka.append(nummer);
+    } else {
+      lucka.textContent = dag;
+      lucka.setAttribute("aria-label", "Lucka " + dag + " – inte öppnad än");
+    }
+    li.append(lucka);
+    kalender.append(li);
+  }
+
+  // Snöflingor
+  const sno = document.querySelector(".sno");
+  for (let i = 0; i < 45; i++) {
+    const f = document.createElement("span");
+    f.className = "flinga";
+    f.textContent = "❄";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = 0.6 + Math.random() * 1.2 + "rem";
+    f.style.opacity = 0.3 + Math.random() * 0.6;
+    f.style.setProperty("--drift", (Math.random() * 16 - 8) + "vw");
+    f.style.setProperty("--vila", Math.random() * 100 + "vh");
+    f.style.animationDuration = 8 + Math.random() * 12 + "s";
+    f.style.animationDelay = -Math.random() * 20 + "s";
+    sno.append(f);
+  }
+</script>
+</body>
+</html>
